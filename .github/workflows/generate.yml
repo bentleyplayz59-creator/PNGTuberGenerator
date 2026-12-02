@@ -15,7 +15,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - name: Check out generator
         uses: actions/checkout@v4
@@ -25,10 +25,20 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install Blender
+      - name: Install Blender from official archive
+        shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install --yes blender
+          BLENDER_VERSION="4.5.17"
+          BLENDER_ARCHIVE="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          BLENDER_URL="https://download.blender.org/release/Blender4.5/${BLENDER_ARCHIVE}"
+          mkdir -p "$RUNNER_TEMP/blender"
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "$BLENDER_URL" -o "$RUNNER_TEMP/${BLENDER_ARCHIVE}"
+          tar -xJf "$RUNNER_TEMP/${BLENDER_ARCHIVE}" -C "$RUNNER_TEMP/blender"
+          BLENDER_DIR="$RUNNER_TEMP/blender/blender-${BLENDER_VERSION}-linux-x64"
+          test -x "$BLENDER_DIR/blender"
+          echo "$BLENDER_DIR" >> "$GITHUB_PATH"
+          "$BLENDER_DIR/blender" --version
 
       - name: Generate realistic rigged human model
         run: |
