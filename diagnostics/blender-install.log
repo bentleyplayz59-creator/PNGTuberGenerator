@@ -1,0 +1,125 @@
++ BLENDER_ARCHIVE=/home/runner/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz
++ BLENDER_URL=https://mirror.blender.org/release/Blender4.3
++ echo '=== Blender archive check ==='
+=== Blender archive check ===
++ '[' '!' -s /home/runner/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz ']'
++ curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 600 https://mirror.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz --output /home/runner/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  351M    0  191k    0     0   107k      0  0:55:49  0:00:01  0:55:48  190k  0  351M    0 3551k    0     0  1163k      0  0:05:09  0:00:03  0:05:06 1561k  3  351M    3 12.7M    0     0  3417k      0  0:01:45  0:00:03  0:01:42 4292k  6  351M    6 22.0M    0     0  4672k      0  0:01:17  0:00:04  0:01:13 5565k  9  351M    9 31.6M    0     0  5585k      0  0:01:04  0:00:05  0:00:59 6448k 11  351M   11 40.3M    0     0  5980k      0  0:01:00  0:00:06  0:00:54 8026k 13  351M   13 47.9M    0     0  6254k      0  0:00:57  0:00:07  0:00:50 9490k 15  351M   15 55.4M    0     0  6451k      0  0:00:55  0:00:08  0:00:47 8768k 17  351M   17 60.9M    0     0  6301k      0  0:00:57  0:00:09  0:00:48 7862k 19  351M   19 66.9M    0     0  6352k      0  0:00:56  0:00:10  0:00:46 7244k 20  351M   20 72.0M    0     0  6264k      0  0:00:57  0:00:11  0:00:46 6666k 21  351M   21 76.4M    0     0  6123k      0  0:00:58  0:00:12  0:00:46 5914k 23  351M   23 82.9M    0     0  6112k      0  0:00:58  0:00:13  0:00:45 5529k 24  351M   24 87.7M    0     0  6063k      0  0:00:59  0:00:14  0:00:45 5583k 26  351M   26 92.5M    0     0  5993k      0  0:01:00  0:00:15  0:00:45 5224k 27  351M   27 96.4M    0     0  5884k      0  0:01:01  0:00:16  0:00:45 4993k 28  351M   28  101M    0     0  5829k      0  0:01:01  0:00:17  0:00:44 5075k 29  351M   29  104M    0     0  5695k      0  0:01:03  0:00:18  0:00:45 4510k 30  351M   30  108M    0     0  5607k      0  0:01:04  0:00:19  0:00:45 4269k 32  351M   32  113M    0     0  5595k      0  0:01:04  0:00:20  0:00:44 4345k 33  351M   33  117M    0     0  5522k      0  0:01:05  0:00:21  0:00:44 4316k 34  351M   34  121M    0     0  5447k      0  0:01:06  0:00:22  0:00:44 4086k 35  351M   35  125M    0     0  5398k      0  0:01:06  0:00:23  0:00:43 4278k 36  351M   36  129M    0     0  5372k      0  0:01:07  0:00:24  0:00:43 4419k 38  351M   38  134M    0     0  5342k      0  0:01:07  0:00:25  0:00:42 4269k 40  351M   40  141M    0     0  5393k      0  0:01:06  0:00:26  0:00:40 4826k 41  351M   41  146M    0     0  5359k      0  0:01:07  0:00:27  0:00:40 4972k 43  351M   43  152M    0     0  5436k      0  0:01:06  0:00:28  0:00:38 5612k 44  351M   44  157M    0     0  5426k      0  0:01:06  0:00:29  0:00:37 5694k 46  351M   46  162M    0     0  5407k      0  0:01:06  0:00:30  0:00:36 5744k 47  351M   47  167M    0     0  5392k      0  0:01:06  0:00:31  0:00:35 5386k 49  351M   49  173M    0     0  5390k      0  0:01:06  0:00:32  0:00:34 5564k 49  351M   49  175M    0     0  5321k      0  0:01:07  0:00:33  0:00:34 4661k 51  351M   51  180M    0     0  5305k      0  0:01:07  0:00:34  0:00:33 4581k 52  351M   52  184M    0     0  5272k      0  0:01:08  0:00:35  0:00:33 4443k 54  351M   54  190M    0     0  5294k      0  0:01:08  0:00:36  0:00:32 4680k 55  351M   55  196M    0     0  5333k      0  0:01:07  0:00:37  0:00:30 4949k 57  351M   57  201M    0     0  5317k      0  0:01:07  0:00:38  0:00:29 5297k 58  351M   58  206M    0     0  5317k      0  0:01:07  0:00:39  0:00:28 5398k 60  351M   60  211M    0     0  5319k      0  0:01:07  0:00:40  0:00:27 5656k 61  351M   61  216M    0     0  5302k      0  0:01:07  0:00:41  0:00:26 5357k 62  351M   62  220M    0     0  5289k      0  0:01:08  0:00:42  0:00:26 4953k 63  351M   63  223M    0     0  5221k      0  0:01:08  0:00:43  0:00:25 4463k 64  351M   64  227M    0     0  5201k      0  0:01:09  0:00:44  0:00:25 4270k 65  351M   65  231M    0     0  5177k      0  0:01:09  0:00:45  0:00:24 4013k 67  351M   67  235M    0     0  5158k      0  0:01:09  0:00:46  0:00:23 3949k 68  351M   68  240M    0     0  5159k      0  0:01:09  0:00:47  0:00:22 4055k 69  351M   69  244M    0     0  5140k      0  0:01:10  0:00:48  0:00:22 4430k 71  351M   71  249M    0     0  5132k      0  0:01:10  0:00:49  0:00:21 4520k 72  351M   72  254M    0     0  5123k      0  0:01:10  0:00:50  0:00:20 4627k 73  351M   73  257M    0     0  5090k      0  0:01:10  0:00:51  0:00:19 4458k 74  351M   74  261M    0     0  5059k      0  0:01:11  0:00:52  0:00:19 4105k 75  351M   75  264M    0     0  5032k      0  0:01:11  0:00:53  0:00:18 3975k 75  351M   75  267M    0     0  4982k      0  0:01:12  0:00:54  0:00:18 3492k 77  351M   77  270M    0     0  4968k      0  0:01:12  0:00:55  0:00:17 3409k 77  351M   77  273M    0     0  4931k      0  0:01:13  0:00:56  0:00:17 3256k 78  351M   78  277M    0     0  4915k      0  0:01:13  0:00:57  0:00:16 3383k 79  351M   79  281M    0     0  4899k      0  0:01:13  0:00:58  0:00:15 3477k 80  351M   80  284M    0     0  4874k      0  0:01:13  0:00:59  0:00:14 3663k 81  351M   81  287M    0     0  4843k      0  0:01:14  0:01:00  0:00:14 3443k 82  351M   82  290M    0     0  4812k      0  0:01:14  0:01:01  0:00:13 3471k 83  351M   83  293M    0     0  4789k      0  0:01:15  0:01:02  0:00:13 3330k 84  351M   84  296M    0     0  4766k      0  0:01:15  0:01:03  0:00:12 3189k 84  351M   84  298M    0     0  4715k      0  0:01:16  0:01:04  0:00:12 2839k 85  351M   85  301M    0     0  4685k      0  0:01:16  0:01:05  0:00:11 2774k 86  351M   86  304M    0     0  4668k      0  0:01:17  0:01:06  0:00:11 2872k 87  351M   87  307M    0     0  4653k      0  0:01:17  0:01:07  0:00:10 2946k 88  351M   88  310M    0     0  4622k      0  0:01:17  0:01:08  0:00:09 2795k 89  351M   89  313M    0     0  4602k      0  0:01:18  0:01:09  0:00:09 3121k 90  351M   90  317M    0     0  4578k      0  0:01:18  0:01:10  0:00:08 3212k 90  351M   90  320M    0     0  4566k      0  0:01:18  0:01:11  0:00:07 3198k 92  351M   92  323M    0     0  4549k      0  0:01:19  0:01:12  0:00:07 3151k 92  351M   92  326M    0     0  4530k      0  0:01:19  0:01:13  0:00:06 3260k 93  351M   93  329M    0     0  4507k      0  0:01:19  0:01:14  0:00:05 3171k 94  351M   94  332M    0     0  4486k      0  0:01:20  0:01:15  0:00:05 3137k 95  351M   95  336M    0     0  4477k      0  0:01:20  0:01:16  0:00:04 3238k 96  351M   96  339M    0     0  4471k      0  0:01:20  0:01:17  0:00:03 3321k 97  351M   97  343M    0     0  4457k      0  0:01:20  0:01:18  0:00:02 3393k 98  351M   98  347M    0     0  4457k      0  0:01:20  0:01:19  0:00:01 3716k100  351M  100  351M    0     0  4454k      0  0:01:20  0:01:20 --:--:-- 3973k100  351M  100  351M    0     0  4454k      0  0:01:20  0:01:20 --:--:-- 3993k
++ echo '=== Blender checksum download ==='
+=== Blender checksum download ===
++ curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 60 https://mirror.blender.org/release/Blender4.3/blender-4.3.2.sha256 --output build/blender-4.3.2.sha256
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100   871  100   871    0     0   1080      0 --:--:-- --:--:-- --:--:--  1080
++ echo '=== Blender archive checksum verification ==='
+=== Blender archive checksum verification ===
++ grep ' blender-4.3.2-linux-x64.tar.xz$' build/blender-4.3.2.sha256
++ test -s build/blender-linux.sha256
++ cd /home/runner/.cache/pngtuber
++ sha256sum --check /home/runner/work/PNGTuberGenerator/PNGTuberGenerator/build/blender-linux.sha256
+blender-4.3.2-linux-x64.tar.xz: OK
++ BLENDER_DIR=/home/runner/.cache/pngtuber/blender-4.3.2
++ echo '=== Blender archive extraction ==='
+=== Blender archive extraction ===
++ mkdir -p /home/runner/.cache/pngtuber/blender-4.3.2
++ tar -xf /home/runner/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz -C /home/runner/.cache/pngtuber/blender-4.3.2 --strip-components=1
++ echo '=== Blender PATH setup ==='
+=== Blender PATH setup ===
++ echo /home/runner/.cache/pngtuber/blender-4.3.2
++ export PATH=/home/runner/.cache/pngtuber/blender-4.3.2:/opt/hostedtoolcache/node/22.23.5/x64/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=/home/runner/.cache/pngtuber/blender-4.3.2:/opt/hostedtoolcache/node/22.23.5/x64/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ echo '=== Blender version ==='
+=== Blender version ===
++ blender --version
+Blender 4.3.2
+	build date: 2024-12-17
+	build time: 01:31:14
+	build commit date: 2024-12-16
+	build commit time: 21:10
+	build hash: 32f5fdce0a0a
+	build branch: blender-v4.3-release
+	build platform: Linux
+	build type: Release
+	build c flags:  -Wall -Werror=implicit-function-declaration -Wstrict-prototypes -Werror=return-type -Werror=vla -Wmissing-prototypes -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wlogical-op -Wundef -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Wformat-signedness -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  
+	build c++ flags:  -Wuninitialized -Wredundant-decls -Wall -Wno-invalid-offsetof -Wno-sign-compare -Wlogical-op -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Werror=return-type -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wundef -Wcomma-subscript -Wformat-signedness -Wrestrict -Wno-suggest-override -Wuninitialized -Wno-stringop-overread -Wno-stringop-overflow -Wimplicit-fallthrough=5 -Wundef -Wmissing-declarations  -march=x86-64-v2 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  
+	build link flags:  -Wl,--version-script='/home/blender/git/blender-v430/blender.git/source/creator/symbols_unix.map'
+	build system: CMake
++ echo '=== Blender shared-library check ==='
+=== Blender shared-library check ===
++ ldd /home/runner/.cache/pngtuber/blender-4.3.2/blender
++ tee build/blender-ldd.log
+	linux-vdso.so.1 (0x00007fb619707000)
+	libblender_cpu_check.so => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libblender_cpu_check.so (0x00007fb6196fb000)
+	libtbb.so.2 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libtbb.so.2 (0x00007fb6196b2000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007fb6196a3000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fb61969e000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007fb619699000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fb6195ae000)
+	libosdGPU.so.3.6.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libosdGPU.so.3.6.0 (0x00007fb6194dc000)
+	libosdCPU.so.3.6.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libosdCPU.so.3.6.0 (0x00007fb61940f000)
+	libX11.so.6 => /lib/x86_64-linux-gnu/libX11.so.6 (0x00007fb6192d1000)
+	libXrender.so.1 => /lib/x86_64-linux-gnu/libXrender.so.1 (0x00007fb6192c5000)
+	libXxf86vm.so.1 => /lib/x86_64-linux-gnu/libXxf86vm.so.1 (0x00007fb6192bc000)
+	libXfixes.so.3 => /lib/x86_64-linux-gnu/libXfixes.so.3 (0x00007fb6192b4000)
+	libXi.so.6 => /lib/x86_64-linux-gnu/libXi.so.6 (0x00007fb6192a1000)
+	libxkbcommon.so.0 => /lib/x86_64-linux-gnu/libxkbcommon.so.0 (0x00007fb619258000)
+	libembree4.so.4 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libembree4.so.4 (0x00007fb617800000)
+	libcycles_kernel_oneapi_aot.so => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libcycles_kernel_oneapi_aot.so (0x00007fb60d800000)
+	libsycl.so.7 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libsycl.so.7 (0x00007fb60d200000)
+	libOpenImageIO.so.2.5 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libOpenImageIO.so.2.5 (0x00007fb60c600000)
+	libOpenImageIO_Util.so.2.5 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libOpenImageIO_Util.so.2.5 (0x00007fb60d6c7000)
+	liboslcomp.so.1.13 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/liboslcomp.so.1.13 (0x00007fb609e00000)
+	liboslexec.so.1.13 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/liboslexec.so.1.13 (0x00007fb605200000)
+	liboslquery.so.1.13 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/liboslquery.so.1.13 (0x00007fb60d692000)
+	liboslnoise.so.1.13 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/liboslnoise.so.1.13 (0x00007fb6177ee000)
+	libOpenColorIO.so.2.3 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libOpenColorIO.so.2.3 (0x00007fb604c00000)
+	libboost_python311.so.1.82.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libboost_python311.so.1.82.0 (0x00007fb60d64e000)
+	libOpenImageDenoise.so.2 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libOpenImageDenoise.so.2 (0x00007fb60d634000)
+	libMaterialXFormat.so.1 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libMaterialXFormat.so.1 (0x00007fb60d1b4000)
+	libMaterialXCore.so.1 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libMaterialXCore.so.1 (0x00007fb609ce1000)
+	libusd_ms.so => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libusd_ms.so (0x00007fb601c00000)
+	libopenvdb.so.11.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libopenvdb.so.11.0 (0x00007fb5fea00000)
+	libIex.so.31 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libIex.so.31 (0x00007fb60d135000)
+	libOpenEXR.so.31 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libOpenEXR.so.31 (0x00007fb5fe600000)
+	libOpenEXRCore.so.31 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libOpenEXRCore.so.31 (0x00007fb5fe200000)
+	libIlmThread.so.31 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libIlmThread.so.31 (0x00007fb60d12a000)
+	libImath.so.30 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libImath.so.30 (0x00007fb609c90000)
+	libboost_filesystem.so.1.82.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libboost_filesystem.so.1.82.0 (0x00007fb60d100000)
+	libboost_regex.so.1.82.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libboost_regex.so.1.82.0 (0x00007fb609c41000)
+	libboost_thread.so.1.82.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libboost_thread.so.1.82.0 (0x00007fb60c5dc000)
+	libboost_date_time.so.1.82.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libboost_date_time.so.1.82.0 (0x00007fb60d62e000)
+	libboost_wave.so.1.82.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libboost_wave.so.1.82.0 (0x00007fb604b14000)
+	libboost_locale.so.1.82.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libboost_locale.so.1.82.0 (0x00007fb604a69000)
+	libboost_iostreams.so.1.82.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libboost_iostreams.so.1.82.0 (0x00007fb609c1c000)
+	libboost_system.so.1.82.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libboost_system.so.1.82.0 (0x00007fb60d0fa000)
+	libboost_chrono.so.1.82.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libboost_chrono.so.1.82.0 (0x00007fb6051f4000)
+	libboost_atomic.so.1.82.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libboost_atomic.so.1.82.0 (0x00007fb6051e9000)
+	libboost_serialization.so.1.82.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libboost_serialization.so.1.82.0 (0x00007fb601bb0000)
+	libvulkan.so.1 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libvulkan.so.1 (0x00007fb5fe988000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007fb60c5d7000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fb5fde00000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fb5fda00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fb619709000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fb6051bb000)
+	libxcb.so.1 => /lib/x86_64-linux-gnu/libxcb.so.1 (0x00007fb604a40000)
+	libXext.so.6 => /lib/x86_64-linux-gnu/libXext.so.6 (0x00007fb604a2c000)
+	libOpenImageDenoise_core.so.2.3.0 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libOpenImageDenoise_core.so.2.3.0 (0x00007fb5fac00000)
+	libSM.so.6 => /lib/x86_64-linux-gnu/libSM.so.6 (0x00007fb6051b1000)
+	libICE.so.6 => /lib/x86_64-linux-gnu/libICE.so.6 (0x00007fb601b94000)
+	libGL.so.1 => /lib/x86_64-linux-gnu/libGL.so.1 (0x00007fb5fe579000)
+	libMaterialXRender.so.1 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libMaterialXRender.so.1 (0x00007fb5fe4e5000)
+	libMaterialXGenGlsl.so.1 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libMaterialXGenGlsl.so.1 (0x00007fb5fe468000)
+	libMaterialXGenMsl.so.1 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libMaterialXGenMsl.so.1 (0x00007fb5fe18e000)
+	libMaterialXGenShader.so.1 => /home/runner/.cache/pngtuber/blender-4.3.2/lib/libMaterialXGenShader.so.1 (0x00007fb5fe0b4000)
+	libXau.so.6 => /lib/x86_64-linux-gnu/libXau.so.6 (0x00007fb609c16000)
+	libXdmcp.so.6 => /lib/x86_64-linux-gnu/libXdmcp.so.6 (0x00007fb604a24000)
+	libuuid.so.1 => /lib/x86_64-linux-gnu/libuuid.so.1 (0x00007fb601b8a000)
+	libbsd.so.0 => /lib/x86_64-linux-gnu/libbsd.so.0 (0x00007fb601b74000)
+	libGLdispatch.so.0 => /lib/x86_64-linux-gnu/libGLdispatch.so.0 (0x00007fb5fdd48000)
+	libGLX.so.0 => /lib/x86_64-linux-gnu/libGLX.so.0 (0x00007fb5fe955000)
+	libmd.so.0 => /lib/x86_64-linux-gnu/libmd.so.0 (0x00007fb5fe946000)
++ grep -q 'not found' build/blender-ldd.log
