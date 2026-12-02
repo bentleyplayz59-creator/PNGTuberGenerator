@@ -68,9 +68,10 @@ jobs:
         if: failure()
         run: |
           if [ -f build/model-generation.log ]; then
-            tail -n 40 build/model-generation.log | while IFS= read -r line; do
+            cat build/model-generation.log >> "$GITHUB_STEP_SUMMARY"
+            while IFS= read -r line; do
               echo "::error::$line"
-            done
+            done < build/model-generation.log
           fi
 
       - name: Upload model generation diagnostics
