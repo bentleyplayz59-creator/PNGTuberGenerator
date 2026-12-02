@@ -25,29 +25,9 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install Blender and runtime graphics libraries
+      - name: Install Blender and image packaging tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            blender \
-            libegl1 \
-            libgles2 \
-            libegl-mesa0 \
-            libgl1 \
-            libgl1-mesa-dri \
-            libx11-6 \
-            libxi6 \
-            libxxf86vm1 \
-            libxfixes3 \
-            libxrender1 \
-            libxrandr2 \
-            libxinerama1 \
-            libxcursor1 \
-            libsm6 \
-            libxkbcommon0 \
-            pngquant \
-            zip
-
+          sudo apt-get install -y --no-install-recommends blender pngquant zip
       - name: Confirm Blender installation
         run: blender --version
 
