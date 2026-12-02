@@ -5,7 +5,7 @@ FILES = [
     Path("output/mouth-closed.png"),
     Path("output/mouth-open.png"),
 ]
-SIGNATURE = b"\\x89PNG\\r\\n\\x1a\\n"
+SIGNATURE = b"\x89PNG\r\n\x1a\n"
 images = []
 
 for path in FILES:
