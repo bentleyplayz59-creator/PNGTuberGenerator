@@ -33,10 +33,11 @@ jobs:
 
       - name: Update apt package indexes
         shell: bash
+        timeout-minutes: 5
         run: |
           mkdir -p build "$HOME/.cache/pngtuber"
           set -o pipefail
-          sudo apt-get update 2>&1 | tee build/apt-update.log
+          sudo apt-get update -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 2>&1 | tee build/apt-update.log
 
       - name: Install Blender runtime and image tools
         shell: bash
