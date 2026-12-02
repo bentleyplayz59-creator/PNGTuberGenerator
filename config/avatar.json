@@ -28,7 +28,7 @@
     "shoes": "sneakers",
     "garmentStyles": {
       "oversized_tee": {
-        "pattern": "solid",
+        "pattern": "jersey",
         "color": "#243b5a"
       }
     }
