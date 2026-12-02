@@ -1,4 +1,4 @@
-name: Generate PNGTuber Avatar
+name: Generate Realistic PNGTuber Avatar
 
 on:
   workflow_dispatch:
@@ -15,26 +15,171 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 35
     steps:
       - name: Check out generator
         uses: actions/checkout@v4
 
-      - name: Install SVG renderer and PNG tools
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cache Blender archive
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz
+          key: blender-4.3.2-linux-x64-${{ runner.os }}-${{ runner.arch }}
+
+      - name: Update apt package indexes
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          mkdir -p build "$HOME/.cache/pngtuber"
+          set -o pipefail
+          sudo apt-get update -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 2>&1 | tee build/apt-update.log
+
+      - name: Install Blender runtime and image tools
         shell: bash
         run: |
-          sudo apt-get update -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30
-          sudo apt-get install -y --no-install-recommends python3-cairosvg pngquant zip
+          set -o pipefail
+          if sudo apt-get install -y --no-install-recommends pngquant zip libegl1 libegl-mesa0 2>&1 | tee build/apt-install.log; then
+            echo "APT package installation succeeded."
+          else
+            status=$?
+            echo "APT_INSTALL_EXIT_CODE=$status" | tee -a build/apt-install.log
+            echo "===== dpkg audit =====" | tee -a build/apt-install.log
+            sudo dpkg --audit 2>&1 | tee -a build/apt-install.log || true
+            echo "===== apt dependency check =====" | tee -a build/apt-install.log
+            sudo apt-get check 2>&1 | tee -a build/apt-install.log || true
+            echo "===== Last 160 lines of apt installation output ====="
+            tail -n 160 build/apt-install.log
+            echo "APT package installation failed with status $status."
+            false
+          fi
+          {
+            set -x
+            BLENDER_ARCHIVE="$HOME/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz"
+            BLENDER_URL="https://mirror.blender.org/release/Blender4.3"
+            echo "=== Blender archive check ==="
+            if [ ! -s "$BLENDER_ARCHIVE" ]; then
+              curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 600 "$BLENDER_URL/blender-4.3.2-linux-x64.tar.xz" --output "$BLENDER_ARCHIVE"
+            else
+              echo "Using cached archive: $BLENDER_ARCHIVE"
+            fi
+            echo "=== Blender checksum download ==="
+            curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 60 "$BLENDER_URL/blender-4.3.2.sha256" --output build/blender-4.3.2.sha256
+            echo "=== Blender archive checksum verification ==="
+            grep ' blender-4.3.2-linux-x64.tar.xz$' build/blender-4.3.2.sha256 > build/blender-linux.sha256
+            test -s build/blender-linux.sha256
+            (cd "$HOME/.cache/pngtuber" && sha256sum --check "$GITHUB_WORKSPACE/build/blender-linux.sha256")
+            BLENDER_DIR="$HOME/.cache/pngtuber/blender-4.3.2"
+            echo "=== Blender archive extraction ==="
+            mkdir -p "$BLENDER_DIR"
+            tar -xf "$BLENDER_ARCHIVE" -C "$BLENDER_DIR" --strip-components=1
+            echo "=== Blender PATH setup ==="
+            echo "$BLENDER_DIR" >> "$GITHUB_PATH"
+            export PATH="$BLENDER_DIR:$PATH"
+            echo "=== Blender version ==="
+            blender --version
+            echo "=== Blender shared-library check ==="
+            ldd "$BLENDER_DIR/blender" | tee build/blender-ldd.log
+            if grep -q "not found" build/blender-ldd.log; then
+              echo "Blender has unresolved shared-library dependencies."
+              false
+            fi
+          } 2>&1 | tee build/blender-install.log
 
-      - name: Render detailed avatar expressions
-        run: python3 scripts/render_avatar.py
+      - name: Confirm Blender installation
+        run: blender --background --python-expr "import bpy; print('Blender Python OK:', bpy.app.version_string)"
 
-      - name: Optimize transparent PNGs
+      - name: Generate realistic rigged human model
+        shell: bash
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144 --trace-uncaught --trace-warnings
         run: |
-          pngquant --quality=70-95 --speed 1 --force --output output/mouth-closed.png output/mouth-closed.png
-          pngquant --quality=70-95 --speed 1 --force --output output/mouth-open.png output/mouth-open.png
+          mkdir -p build
+          set -o pipefail
+          npx --yes ara3d@0.22.0 export \
+            --params config/avatar.json \
+            --formats glb \
+            --detail medium \
+            --no-animations \
+            --debug \
+            --out build/model 2>&1 | tee build/model-generation.log
 
-      - name: Verify PNG dimensions, transparency, and expression difference
+      - name: Surface model generation diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          for log in build/apt-update.log build/apt-install.log build/blender-install.log build/blender-ldd.log build/model-generation.log; do
+            if [ -f "$log" ]; then
+              {
+                echo "### $log"
+                echo '```text'
+                tail -n 160 "$log"
+                echo '```'
+                echo
+              } >> "$GITHUB_STEP_SUMMARY"
+              echo "===== $log (last 160 lines) ====="
+              tail -n 160 "$log"
+            fi
+          done
+
+      - name: Upload model generation diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-generation-diagnostics
+          path: build/*.log
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Publish installation logs to a readable diagnostics branch
+        if: failure()
+        shell: bash
+        env:
+          DIAGNOSTIC_BRANCH: diagnostics/install-${{ github.run_id }}
+        run: |
+          mkdir -p diagnostics
+          for log in build/apt-update.log build/apt-install.log build/blender-install.log build/blender-ldd.log build/model-generation.log; do
+            if [ -f "$log" ]; then cp "$log" diagnostics/; fi
+          done
+          if [ -z "$(find diagnostics -maxdepth 1 -type f -name '*.log' -print -quit)" ]; then
+            echo "No installation logs were produced; nothing to publish."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git switch --orphan "$DIAGNOSTIC_BRANCH"
+            git add diagnostics/*.log
+            git commit -m "Publish installation diagnostics for run $GITHUB_RUN_ID"
+            git push origin "HEAD:refs/heads/$DIAGNOSTIC_BRANCH"
+          fi
+
+      - name: Locate generated model
+        id: model
+        shell: bash
+        run: |
+          MODEL_PATH="$(find build/model -maxdepth 1 -type f -name '*.glb' -print -quit)"
+          if [ -z "$MODEL_PATH" ]; then
+            echo "Ara 3D did not produce a GLB model."
+            find build/model -maxdepth 2 -type f -print || true
+            false
+          fi
+          echo "path=$MODEL_PATH" >> "$GITHUB_OUTPUT"
+
+      - name: Render mouth-closed and mouth-open PNGs
+        env:
+          MODEL_PATH: ${{ steps.model.outputs.path }}
+        run: |
+          mkdir -p output
+          blender --background --python scripts/render_avatar.py
+
+      - name: Optimize PNGs for Discord emoji limits
+        run: |
+          pngquant --quality=60-95 --speed 1 --force --output output/mouth-closed.png output/mouth-closed.png
+          pngquant --quality=60-95 --speed 1 --force --output output/mouth-open.png output/mouth-open.png
+
+      - name: Verify Discord-ready PNG files
         run: python3 scripts/verify_png.py
 
       - name: Package Discord emotes
@@ -52,7 +197,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Generated files are already current."
           else
-            git commit -m "Publish refreshed PNGTuber avatar"
+            git commit -m "Publish Discord-ready PNGTuber emotes"
             git push
           fi
 
