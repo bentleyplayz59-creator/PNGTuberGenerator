@@ -37,7 +37,7 @@ jobs:
           mkdir -p build "$HOME/.cache/pngtuber"
           set -o pipefail
           sudo apt-get update -qq 2>&1 | tee build/blender-install.log
-          sudo apt-get install -y --no-install-recommends pngquant zip libegl1 libegl-mesa0 libgl1 libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libice6 libxxf86vm1 libxext6 libxrandr2 libxinerama1 libxcursor1 libxcomposite1 libxdamage1 libdbus-1-3 libfontconfig1 libfreetype6 libglib2.0-0t64 libgomp1 2>&1 | tee -a build/blender-install.log
+          sudo apt-get install -y --no-install-recommends pngquant zip libegl1 libegl-mesa0 2>&1 | tee -a build/blender-install.log
           BLENDER_ARCHIVE="$HOME/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz"
           BLENDER_URL="https://mirror.blender.org/release/Blender4.3"
           if [ ! -s "$BLENDER_ARCHIVE" ]; then
