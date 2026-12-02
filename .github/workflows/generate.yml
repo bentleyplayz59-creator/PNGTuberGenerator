@@ -33,13 +33,15 @@ jobs:
 
       - name: Generate realistic rigged human model
         shell: bash
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144 --trace-uncaught --trace-warnings
         run: |
           mkdir -p build
           set -o pipefail
           npx --yes ara3d@0.22.0 export \
             --params config/avatar.json \
             --formats glb \
-            --detail high \
+            --detail medium \
             --no-animations \
             --debug \
             --out build/model 2>&1 | tee build/model-generation.log
