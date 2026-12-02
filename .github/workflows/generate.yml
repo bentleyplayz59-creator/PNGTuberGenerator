@@ -1,0 +1,39 @@
+name: Generate PNGTuber Avatars
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/generate.yml"]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install renderer
+        run: python -m pip install --upgrade pip cairosvg
+      - name: Generate sprites
+        run: python scripts/generate.py --output output
+      - name: Verify PNG output
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import struct
+          for file in (Path("output/mouth-closed.png"), Path("output/mouth-open.png")):
+              data = file.read_bytes()
+              assert data[:8] == bytes([137,80,78,71,13,10,26,10])
+              width, height = struct.unpack(">II", data[16:24])
+              assert (width, height) == (1024, 1024)
+              print(f"Verified {file}: {width}x{height}")
+          PY
+      - name: Upload PNGTuber pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: PNGTuber-Avatars
+          path: output/*.png
+          if-no-files-found: error
+          retention-days: 30
