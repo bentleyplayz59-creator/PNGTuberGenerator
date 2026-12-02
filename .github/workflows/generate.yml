@@ -30,6 +30,26 @@ jobs:
         with:
           version: "4.5.17"
 
+      - name: Install Blender runtime graphics libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libegl1 \
+            libgles2 \
+            libegl-mesa0 \
+            libgl1 \
+            libgl1-mesa-dri \
+            libx11-6 \
+            libxi6 \
+            libxxf86vm1 \
+            libxfixes3 \
+            libxrender1 \
+            libxrandr2 \
+            libxinerama1 \
+            libxcursor1 \
+            libsm6 \
+            libxkbcommon0
+
       - name: Confirm Blender installation
         run: blender --version
 
