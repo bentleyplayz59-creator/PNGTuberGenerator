@@ -25,15 +25,11 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install Blender
-        uses: bradyajohnston/setup-blender@v5
-        with:
-          version: "4.5.17"
-
-      - name: Install Blender runtime graphics libraries
+      - name: Install Blender and runtime graphics libraries
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
+            blender \
             libegl1 \
             libgles2 \
             libegl-mesa0 \
