@@ -69,7 +69,147 @@ jobs:
             echo "=== Blender checksum download ==="
             curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 60 "$BLENDER_URL/blender-4.3.2.sha256" --output build/blender-4.3.2.sha256
             echo "=== Blender archive checksum verification ==="
-            (cd "$HOME/.cache/pngtuber" && sha256sum --check "$GITHUB_WORKSPACE/build/blender-4.3.2.sha256")
+            grep ' blender-4.3.2-linux-x64.tar.xz
+            BLENDER_DIR="$HOME/.cache/pngtuber/blender-4.3.2"
+            echo "=== Blender archive extraction ==="
+            mkdir -p "$BLENDER_DIR"
+            tar -xf "$BLENDER_ARCHIVE" -C "$BLENDER_DIR" --strip-components=1
+            echo "=== Blender PATH setup ==="
+            echo "$BLENDER_DIR" >> "$GITHUB_PATH"
+            export PATH="$BLENDER_DIR:$PATH"
+            echo "=== Blender version ==="
+            blender --version
+            echo "=== Blender shared-library check ==="
+            ldd "$BLENDER_DIR/blender" | tee build/blender-ldd.log
+            if grep -q "not found" build/blender-ldd.log; then
+              echo "Blender has unresolved shared-library dependencies."
+              false
+            fi
+          } 2>&1 | tee build/blender-install.log
+      - name: Confirm Blender installation
+        run: blender --background --python-expr "import bpy; print('Blender Python OK:', bpy.app.version_string)"
+
+      - name: Generate realistic rigged human model
+        shell: bash
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144 --trace-uncaught --trace-warnings
+        run: |
+          mkdir -p build
+          set -o pipefail
+          npx --yes ara3d@0.22.0 export \
+            --params config/avatar.json \
+            --formats glb \
+            --detail medium \
+            --no-animations \
+            --debug \
+            --out build/model 2>&1 | tee build/model-generation.log
+
+      - name: Surface model generation diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          for log in build/apt-update.log build/apt-install.log build/model-generation.log build/blender-ldd.log; do
+            if [ -f "$log" ]; then
+              {
+                echo "### $log"
+                echo '```text'
+                tail -n 160 "$log"
+                echo '```'
+                echo
+              } >> "$GITHUB_STEP_SUMMARY"
+              echo "===== $log (last 160 lines) ====="
+              tail -n 160 "$log"
+            fi
+          done
+
+      - name: Upload model generation diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-generation-diagnostics
+          path: build/*.log
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Publish APT logs to a readable diagnostics branch
+        if: failure()
+        shell: bash
+        env:
+          DIAGNOSTIC_BRANCH: diagnostics/install-${{ github.run_id }}
+        run: |
+          mkdir -p diagnostics
+          for log in build/apt-update.log build/apt-install.log build/blender-install.log build/blender-ldd.log; do
+            if [ -f "$log" ]; then cp "$log" diagnostics/; fi
+          done
+          if [ -z "$(find diagnostics -maxdepth 1 -type f -name '*.log' -print -quit)" ]; then
+            echo "No installation logs were produced; nothing to publish."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git switch --orphan "$DIAGNOSTIC_BRANCH"
+            git add diagnostics/*.log
+            git commit -m "Publish APT diagnostics for run $GITHUB_RUN_ID"
+            git push origin "HEAD:refs/heads/$DIAGNOSTIC_BRANCH"
+          fi
+
+      - name: Locate generated model
+        id: model
+        shell: bash
+        run: |
+          MODEL_PATH="$(find build/model -maxdepth 1 -type f -name '*.glb' -print -quit)"
+          if [ -z "$MODEL_PATH" ]; then
+            echo "Ara 3D did not produce a GLB model."
+            find build/model -maxdepth 2 -type f -print || true
+            false
+          fi
+          echo "path=$MODEL_PATH" >> "$GITHUB_OUTPUT"
+
+      - name: Render mouth-closed and mouth-open PNGs
+        env:
+          MODEL_PATH: ${{ steps.model.outputs.path }}
+        run: |
+          mkdir -p output
+          blender --background --python scripts/render_avatar.py
+
+      - name: Optimize PNGs for Discord emoji limits
+        run: |
+          pngquant --quality=60-95 --speed 1 --force --output output/mouth-closed.png output/mouth-closed.png
+          pngquant --quality=60-95 --speed 1 --force --output output/mouth-open.png output/mouth-open.png
+
+      - name: Verify Discord-ready PNG files
+        run: python3 scripts/verify_png.py
+
+      - name: Package Discord emotes
+        run: |
+          mkdir -p generated
+          cp output/mouth-closed.png generated/discord-mouth-closed.png
+          cp output/mouth-open.png generated/discord-mouth-open.png
+          zip -j -9 generated/PNGTuber-Discord-Emotes.zip generated/discord-mouth-closed.png generated/discord-mouth-open.png
+
+      - name: Publish direct download files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add generated/discord-mouth-closed.png generated/discord-mouth-open.png generated/PNGTuber-Discord-Emotes.zip
+          if git diff --cached --quiet; then
+            echo "Generated files are already current."
+          else
+            git commit -m "Publish Discord-ready PNGTuber emotes"
+            git push
+          fi
+
+      - name: Upload PNGTuber images
+        uses: actions/upload-artifact@v4
+        with:
+          name: PNGTuber-Discord-Emotes
+          path: |
+            generated/discord-mouth-closed.png
+            generated/discord-mouth-open.png
+            generated/PNGTuber-Discord-Emotes.zip
+          if-no-files-found: error
+          retention-days: 30
+ build/blender-4.3.2.sha256 > build/blender-linux.sha256
+            test -s build/blender-linux.sha256
+            (cd "$HOME/.cache/pngtuber" && sha256sum --check "$GITHUB_WORKSPACE/build/blender-linux.sha256")
             BLENDER_DIR="$HOME/.cache/pngtuber/blender-4.3.2"
             echo "=== Blender archive extraction ==="
             mkdir -p "$BLENDER_DIR"
