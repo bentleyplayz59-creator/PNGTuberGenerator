@@ -52,13 +52,35 @@ jobs:
         run: blender --version
 
       - name: Generate realistic rigged human model
+        shell: bash
         run: |
+          mkdir -p build
+          set -o pipefail
           npx --yes ara3d@0.22.0 export \
             --params config/avatar.json \
             --formats glb \
             --detail high \
             --no-animations \
-            --out build/model
+            --debug \
+            --out build/model 2>&1 | tee build/model-generation.log
+
+      - name: Surface model generation diagnostics
+        if: failure()
+        run: |
+          if [ -f build/model-generation.log ]; then
+            tail -n 40 build/model-generation.log | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
+
+      - name: Upload model generation diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-generation-diagnostics
+          path: build/model-generation.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Locate generated model
         id: model
