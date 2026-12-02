@@ -140,7 +140,7 @@ jobs:
           DIAGNOSTIC_BRANCH: diagnostics/install-${{ github.run_id }}
         run: |
           mkdir -p diagnostics
-          for log in build/apt-update.log build/apt-install.log build/blender-install.log build/blender-ldd.log; do
+          for log in build/apt-update.log build/apt-install.log build/blender-install.log build/blender-ldd.log build/model-generation.log; do
             if [ -f "$log" ]; then cp "$log" diagnostics/; fi
           done
           if [ -z "$(find diagnostics -maxdepth 1 -type f -name '*.log' -print -quit)" ]; then
