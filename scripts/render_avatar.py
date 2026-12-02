@@ -18,8 +18,8 @@ try:
 except Exception:
     scene.render.engine = "BLENDER_EEVEE"
 
-scene.render.resolution_x = 1024
-scene.render.resolution_y = 1024
+scene.render.resolution_x = 256
+scene.render.resolution_y = 256
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
@@ -57,11 +57,11 @@ model_height = max_z - min_z
 if model_height <= 0:
     raise RuntimeError("Could not determine the imported character's height.")
 
-target = Vector((center_x, (min_y + max_y) / 2, min_z + model_height * 0.865))
+target = Vector((center_x, (min_y + max_y) / 2, min_z + model_height * 0.88))
 camera_data = bpy.data.cameras.new("Portrait Camera")
 camera = bpy.data.objects.new("Portrait Camera", camera_data)
 scene.collection.objects.link(camera)
-camera.location = Vector((center_x, min_y - max(2.65, model_height * 1.7), target.z + 0.02))
+camera.location = Vector((center_x, min_y - max(1.0, model_height * 0.88), target.z + 0.02))
 camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
 camera.data.lens = 72
 camera.data.dof.use_dof = False
@@ -103,8 +103,8 @@ scene.render.filepath = os.path.join(OUTPUT_DIR, "mouth-closed.png")
 bpy.ops.render.render(write_still=True)
 
 for key in jaw_keys:
-    key.value = 0.82
+    key.value = 0.68
 scene.render.filepath = os.path.join(OUTPUT_DIR, "mouth-open.png")
 bpy.ops.render.render(write_still=True)
 
-print("Rendered matching 1024x1024 transparent PNGTuber expressions.")
+print("Rendered matching 256x256 Discord-ready transparent PNGTuber expressions.")

@@ -4,7 +4,7 @@
   "version": 1,
   "preset": "The Adventurer",
   "params": {
-    "name": "Blonde PNGTuber",
+    "name": "Blonde Streamer",
     "gender": 1,
     "ageYears": 24,
     "muscle": 0.42,
@@ -15,22 +15,38 @@
     "caucasian": 1,
     "skinTint": "#f2d4bd",
     "eyes": "lightblue",
-    "hair": "buzz",
+    "hair": "box_braids",
     "hairColor": "#e7b95e",
-    "facialHair": "none",
-    "expression": "neutral",
+    "facialHair": "short_beard",
+    "expression": "happy",
     "faceShapes": true,
-    "speechShapes": false,
+    "speechShapes": true,
     "outfit": "none",
     "top": "oversized_tee",
-    "jacket": "none",
+    "jacket": "racing_jacket",
     "bottom": "baggy_jeans",
     "shoes": "sneakers",
     "garmentStyles": {
       "oversized_tee": {
-        "pattern": "jersey",
-        "color": "#243b5a"
+        "pattern": "sport_print",
+        "color": "#24213d",
+        "color2": "#f0e9ff"
+      },
+      "racing_jacket": {
+        "pattern": "techwear",
+        "color": "#171b2d",
+        "color2": "#b54cff"
+      },
+      "baggy_jeans": {
+        "pattern": "denim",
+        "color": "#344968"
       }
-    }
+    },
+    "beardColor": "#c28b50",
+    "hat": "none",
+    "accessories": [
+      "cuban_chain",
+      "headphones"
+    ]
   }
 }
