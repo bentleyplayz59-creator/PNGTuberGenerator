@@ -26,8 +26,12 @@ jobs:
           node-version: "22"
 
       - name: Install Blender and image packaging tools
+        shell: bash
         run: |
-          sudo apt-get install -y --no-install-recommends blender pngquant zip
+          mkdir -p build
+          set -o pipefail
+          sudo apt-get update -qq 2>&1 | tee build/blender-install.log
+          sudo apt-get install -y --no-install-recommends blender pngquant zip 2>&1 | tee -a build/blender-install.log
       - name: Confirm Blender installation
         run: blender --version
 
@@ -49,19 +53,21 @@ jobs:
       - name: Surface model generation diagnostics
         if: failure()
         run: |
-          if [ -f build/model-generation.log ]; then
-            cat build/model-generation.log >> "$GITHUB_STEP_SUMMARY"
-            while IFS= read -r line; do
-              echo "::error::$line"
-            done < build/model-generation.log
-          fi
+          for log in build/blender-install.log build/model-generation.log; do
+            if [ -f "$log" ]; then
+              cat "$log" >> "$GITHUB_STEP_SUMMARY"
+              while IFS= read -r line; do
+                echo "::error::$line"
+              done < "$log"
+            fi
+          done
 
       - name: Upload model generation diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: model-generation-diagnostics
-          path: build/model-generation.log
+          path: build/*.log
           if-no-files-found: ignore
           retention-days: 7
 
