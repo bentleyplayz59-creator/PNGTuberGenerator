@@ -31,13 +31,31 @@ jobs:
           path: ~/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz
           key: blender-4.3.2-linux-x64-${{ runner.os }}-${{ runner.arch }}
 
-      - name: Install Blender and image packaging tools
+      - name: Update apt package indexes
         shell: bash
         run: |
           mkdir -p build "$HOME/.cache/pngtuber"
           set -o pipefail
-          sudo apt-get update -qq 2>&1 | tee build/blender-install.log
-          sudo apt-get install -y --no-install-recommends pngquant zip libegl1 libegl-mesa0 2>&1 | tee -a build/blender-install.log
+          sudo apt-get update 2>&1 | tee build/apt-update.log
+
+      - name: Install Blender runtime and image tools
+        shell: bash
+        run: |
+          set -o pipefail
+          if sudo apt-get install -y --no-install-recommends pngquant zip libegl1 libegl-mesa0 2>&1 | tee build/apt-install.log; then
+            echo "APT package installation succeeded."
+          else
+            status=$?
+            echo "APT_INSTALL_EXIT_CODE=$status" | tee -a build/apt-install.log
+            echo "===== dpkg audit =====" | tee -a build/apt-install.log
+            sudo dpkg --audit 2>&1 | tee -a build/apt-install.log || true
+            echo "===== apt dependency check =====" | tee -a build/apt-install.log
+            sudo apt-get check 2>&1 | tee -a build/apt-install.log || true
+            echo "===== Last 160 lines of apt installation output ====="
+            tail -n 160 build/apt-install.log
+            echo "APT package installation failed with status $status."
+            false
+          fi
           BLENDER_ARCHIVE="$HOME/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz"
           BLENDER_URL="https://mirror.blender.org/release/Blender4.3"
           if [ ! -s "$BLENDER_ARCHIVE" ]; then
@@ -76,13 +94,19 @@ jobs:
 
       - name: Surface model generation diagnostics
         if: failure()
+        shell: bash
         run: |
-          for log in build/blender-install.log build/model-generation.log; do
+          for log in build/apt-update.log build/apt-install.log build/model-generation.log build/blender-ldd.log; do
             if [ -f "$log" ]; then
-              cat "$log" >> "$GITHUB_STEP_SUMMARY"
-              while IFS= read -r line; do
-                echo "::error::$line"
-              done < "$log"
+              {
+                echo "### $log"
+                echo '```text'
+                tail -n 160 "$log"
+                echo '```'
+                echo
+              } >> "$GITHUB_STEP_SUMMARY"
+              echo "===== $log (last 160 lines) ====="
+              tail -n 160 "$log"
             fi
           done
 
