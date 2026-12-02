@@ -118,6 +118,26 @@ jobs:
           path: build/*.log
           if-no-files-found: ignore
           retention-days: 7
+      - name: Publish APT logs to a readable diagnostics branch
+        if: failure()
+        shell: bash
+        env:
+          DIAGNOSTIC_BRANCH: diagnostics/apt-${{ github.run_id }}
+        run: |
+          mkdir -p diagnostics
+          for log in build/apt-update.log build/apt-install.log; do
+            if [ -f "$log" ]; then cp "$log" diagnostics/; fi
+          done
+          if [ -z "$(find diagnostics -maxdepth 1 -type f -name 'apt-*.log' -print -quit)" ]; then
+            echo "No APT logs were produced; nothing to publish."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git switch --orphan "$DIAGNOSTIC_BRANCH"
+            git add diagnostics/apt-*.log
+            git commit -m "Publish APT diagnostics for run $GITHUB_RUN_ID"
+            git push origin "HEAD:refs/heads/$DIAGNOSTIC_BRANCH"
+          fi
 
       - name: Locate generated model
         id: model
