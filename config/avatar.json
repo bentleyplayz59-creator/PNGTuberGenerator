@@ -6,7 +6,7 @@
   "params": {
     "name": "Blonde PNGTuber",
     "gender": 1,
-    "age": 0.24,
+    "ageYears": 24,
     "muscle": 0.42,
     "weight": 0.48,
     "height": 0.56,
@@ -14,10 +14,9 @@
     "asian": 0,
     "caucasian": 1,
     "skinTint": "#f2d4bd",
-    "eyes": "blue",
-    "hair": "short01",
-    "hairTint": "#f0c66e",
-    "hairColor": "#f0c66e",
+    "eyes": "lightblue",
+    "hair": "buzz",
+    "hairColor": "#e7b95e",
     "facialHair": "none",
     "expression": "neutral",
     "faceShapes": true,
@@ -25,8 +24,8 @@
     "outfit": "none",
     "top": "oversized_tee",
     "jacket": "none",
-    "bottom": "jeans",
-    "shoes": "shoes01",
+    "bottom": "baggy_jeans",
+    "shoes": "sneakers",
     "garmentStyles": {
       "oversized_tee": {
         "pattern": "solid",
