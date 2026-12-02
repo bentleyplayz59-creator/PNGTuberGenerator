@@ -1,0 +1,39 @@
++ BLENDER_ARCHIVE=/home/runner/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz
++ BLENDER_URL=https://mirror.blender.org/release/Blender4.3
++ echo '=== Blender archive check ==='
+=== Blender archive check ===
++ '[' '!' -s /home/runner/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz ']'
++ curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 600 https://mirror.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz --output /home/runner/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0  351M    0 16052    0     0  20879      0  4:54:26 --:--:--  4:54:26 20879 11  351M   11 42.1M    0     0  23.9M      0  0:00:14  0:00:01  0:00:13 42.6M 32  351M   32  114M    0     0  41.6M      0  0:00:08  0:00:02  0:00:06 57.7M 56  351M   56  200M    0     0  53.3M      0  0:00:06  0:00:03  0:00:03 67.0M 87  351M   87  307M    0     0  64.6M      0  0:00:05  0:00:04  0:00:01 77.0M100  351M  100  351M    0     0  69.1M      0  0:00:05  0:00:05 --:--:-- 81.4M
++ echo '=== Blender checksum download ==='
+=== Blender checksum download ===
++ curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 60 https://mirror.blender.org/release/Blender4.3/blender-4.3.2.sha256 --output build/blender-4.3.2.sha256
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100   871  100   871    0     0   2953      0 --:--:-- --:--:-- --:--:--  2953
++ echo '=== Blender archive checksum verification ==='
+=== Blender archive checksum verification ===
++ cd /home/runner/.cache/pngtuber
++ sha256sum --check /home/runner/work/PNGTuberGenerator/PNGTuberGenerator/build/blender-4.3.2.sha256
+sha256sum: blender-4.3.2-macos-arm64.dmg: No such file or directory
+blender-4.3.2-macos-arm64.dmg: FAILED open or read
+sha256sum: blender-4.3.2-macos-x64.dmg: No such file or directory
+blender-4.3.2-macos-x64.dmg: FAILED open or read
+blender-4.3.2-linux-x64.tar.xz: OK
+sha256sum: blender-4.3.2-windows-x64.msi: No such file or directory
+blender-4.3.2-windows-x64.msi: FAILED open or read
+sha256sum: blender-4.3.2-windows-x64.msix: No such file or directory
+blender-4.3.2-windows-x64.msix: FAILED open or read
+sha256sum: blender-4.3.2-windows-x64.zip: No such file or directory
+blender-4.3.2-windows-x64.zip: FAILED open or read
+sha256sum: blender-4.3.2-windows-arm64.msi: No such file or directory
+blender-4.3.2-windows-arm64.msi: FAILED open or read
+sha256sum: blender-4.3.2-windows-arm64.msix: No such file or directory
+blender-4.3.2-windows-arm64.msix: FAILED open or read
+sha256sum: blender-4.3.2-windows-arm64.zip: No such file or directory
+blender-4.3.2-windows-arm64.zip: FAILED open or read
+sha256sum: WARNING: 8 listed files could not be read
