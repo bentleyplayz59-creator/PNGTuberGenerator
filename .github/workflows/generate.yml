@@ -56,24 +56,36 @@ jobs:
             echo "APT package installation failed with status $status."
             false
           fi
-          BLENDER_ARCHIVE="$HOME/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz"
-          BLENDER_URL="https://mirror.blender.org/release/Blender4.3"
-          if [ ! -s "$BLENDER_ARCHIVE" ]; then
-            curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 600 "$BLENDER_URL/blender-4.3.2-linux-x64.tar.xz" --output "$BLENDER_ARCHIVE"
-          fi
-          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 60 "$BLENDER_URL/blender-4.3.2.sha256" --output build/blender-4.3.2.sha256
-          (cd "$HOME/.cache/pngtuber" && sha256sum --check "$GITHUB_WORKSPACE/build/blender-4.3.2.sha256") 2>&1 | tee -a build/blender-install.log
-          BLENDER_DIR="$HOME/.cache/pngtuber/blender-4.3.2"
-          mkdir -p "$BLENDER_DIR"
-          tar -xf "$BLENDER_ARCHIVE" -C "$BLENDER_DIR" --strip-components=1
-          echo "$BLENDER_DIR" >> "$GITHUB_PATH"
-          export PATH="$BLENDER_DIR:$PATH"
-          blender --version 2>&1 | tee -a build/blender-install.log
-          ldd "$BLENDER_DIR/blender" 2>&1 | tee build/blender-ldd.log
-          if grep -q "not found" build/blender-ldd.log; then
-            echo "Blender has unresolved shared-library dependencies."
-            false
-          fi
+          {
+            set -x
+            BLENDER_ARCHIVE="$HOME/.cache/pngtuber/blender-4.3.2-linux-x64.tar.xz"
+            BLENDER_URL="https://mirror.blender.org/release/Blender4.3"
+            echo "=== Blender archive check ==="
+            if [ ! -s "$BLENDER_ARCHIVE" ]; then
+              curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 600 "$BLENDER_URL/blender-4.3.2-linux-x64.tar.xz" --output "$BLENDER_ARCHIVE"
+            else
+              echo "Using cached archive: $BLENDER_ARCHIVE"
+            fi
+            echo "=== Blender checksum download ==="
+            curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 60 "$BLENDER_URL/blender-4.3.2.sha256" --output build/blender-4.3.2.sha256
+            echo "=== Blender archive checksum verification ==="
+            (cd "$HOME/.cache/pngtuber" && sha256sum --check "$GITHUB_WORKSPACE/build/blender-4.3.2.sha256")
+            BLENDER_DIR="$HOME/.cache/pngtuber/blender-4.3.2"
+            echo "=== Blender archive extraction ==="
+            mkdir -p "$BLENDER_DIR"
+            tar -xf "$BLENDER_ARCHIVE" -C "$BLENDER_DIR" --strip-components=1
+            echo "=== Blender PATH setup ==="
+            echo "$BLENDER_DIR" >> "$GITHUB_PATH"
+            export PATH="$BLENDER_DIR:$PATH"
+            echo "=== Blender version ==="
+            blender --version
+            echo "=== Blender shared-library check ==="
+            ldd "$BLENDER_DIR/blender" | tee build/blender-ldd.log
+            if grep -q "not found" build/blender-ldd.log; then
+              echo "Blender has unresolved shared-library dependencies."
+              false
+            fi
+          } 2>&1 | tee build/blender-install.log
       - name: Confirm Blender installation
         run: blender --background --python-expr "import bpy; print('Blender Python OK:', bpy.app.version_string)"
 
@@ -122,19 +134,19 @@ jobs:
         if: failure()
         shell: bash
         env:
-          DIAGNOSTIC_BRANCH: diagnostics/apt-${{ github.run_id }}
+          DIAGNOSTIC_BRANCH: diagnostics/install-${{ github.run_id }}
         run: |
           mkdir -p diagnostics
-          for log in build/apt-update.log build/apt-install.log; do
+          for log in build/apt-update.log build/apt-install.log build/blender-install.log build/blender-ldd.log; do
             if [ -f "$log" ]; then cp "$log" diagnostics/; fi
           done
-          if [ -z "$(find diagnostics -maxdepth 1 -type f -name 'apt-*.log' -print -quit)" ]; then
-            echo "No APT logs were produced; nothing to publish."
+          if [ -z "$(find diagnostics -maxdepth 1 -type f -name '*.log' -print -quit)" ]; then
+            echo "No installation logs were produced; nothing to publish."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git switch --orphan "$DIAGNOSTIC_BRANCH"
-            git add diagnostics/apt-*.log
+            git add diagnostics/*.log
             git commit -m "Publish APT diagnostics for run $GITHUB_RUN_ID"
             git push origin "HEAD:refs/heads/$DIAGNOSTIC_BRANCH"
           fi
